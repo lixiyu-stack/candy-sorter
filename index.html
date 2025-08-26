@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0, minimum-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="msapplication-tap-highlight" content="no">
+    <title>🍬 糖果分类游戏</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍬</text></svg>">
+</head>
+<body>
+    <div class="game-container">
+        <!-- 顶部记分板和倒计时 -->
+        <header class="game-header">
+            <h1>🍬 糖果分类游戏</h1>
+            <div class="score-board">
+                <span>得分: <span id="score">0</span></span>
+                <span>时间: <span id="timer">60</span>秒</span>
+            </div>
+        </header>
+
+        <!-- 中间糖果掉落区域 -->
+        <div class="candy-drop-area" id="candyDropArea">
+            <!-- 糖果将在这里随机掉落 -->
+            <div class="game-instructions" id="gameInstructions">
+                <p>点击开始游戏</p>
+                <p>拖拽糖果到对应分类区域</p>
+            </div>
+        </div>
+
+        <!-- 底部七个分类区域 -->
+        <div class="classification-areas" id="classificationAreas">
+            <div class="classification-box extreme-sour" id="extremeSourBox">
+                <h3>🍋 极酸</h3>
+                <p>0-14</p>
+                <div class="drop-zone" data-type="extreme-sour"></div>
+            </div>
+            
+            <div class="classification-box sour" id="sourBox">
+                <h3>🍊 酸</h3>
+                <p>15-28</p>
+                <div class="drop-zone" data-type="sour"></div>
+            </div>
+            
+            <div class="classification-box slightly-sour" id="slightlySourBox">
+                <h3>🍎 微酸</h3>
+                <p>29-42</p>
+                <div class="drop-zone" data-type="slightly-sour"></div>
+            </div>
+            
+            <div class="classification-box moderate" id="moderateBox">
+                <h3>🍌 适中</h3>
+                <p>43-56</p>
+                <div class="drop-zone" data-type="moderate"></div>
+            </div>
+            
+            <div class="classification-box slightly-sweet" id="slightlySweetBox">
+                <h3>🍑 少甜</h3>
+                <p>57-70</p>
+                <div class="drop-zone" data-type="slightly-sweet"></div>
+            </div>
+            
+            <div class="classification-box sweet" id="sweetBox">
+                <h3>🍓 甜</h3>
+                <p>71-84</p>
+                <div class="drop-zone" data-type="sweet"></div>
+            </div>
+            
+            <div class="classification-box extreme-sweet" id="extremeSweetBox">
+                <h3>🍇 超甜</h3>
+                <p>85-100</p>
+                <div class="drop-zone" data-type="extreme-sweet"></div>
+            </div>
+        </div>
+
+        <!-- 游戏控制按钮 -->
+        <div class="game-controls">
+            <button id="startBtn" class="btn primary">开始游戏</button>
+            <button id="pauseBtn" class="btn secondary" style="display: none;">暂停</button>
+            <button id="restartBtn" class="btn secondary" style="display: none;">重新开始</button>
+        </div>
+
+        <!-- 游戏结束弹窗 -->
+        <div id="gameOverModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <h2>游戏结束!</h2>
+                <p>最终得分: <span id="finalScore">0</span></p>
+                <div class="final-stats">
+                    <p>本局生成数量: <span id="finalCandyCount">0</span></p>
+                    <p>正确分类: <span id="correctCount">0</span></p>
+                    <p>错误分类: <span id="incorrectCount">0</span></p>
+                    <p>超时爆炸: <span id="timeoutCount">0</span></p>
+                </div>
+                <button id="playAgainBtn" class="btn primary">再玩一次</button>
+                <button id="shareBtn" class="btn secondary">分享成绩</button>
+            </div>
+        </div>
+
+        <!-- 游戏提示 -->
+        <div id="gameTip" class="game-tip" style="display: none;">
+            <div class="tip-content">
+                <h3>游戏提示</h3>
+                <p>• 根据糖果颜色和水果图标判断酸甜程度</p>
+                <p>• 及时处理即将膨胀的糖果</p>
+                <p>• 可以暂停游戏思考策略</p>
+                <button id="closeTipBtn" class="btn primary">知道了</button>
+            </div>
+        </div>
+
+        <!-- 加载动画 -->
+        <div id="loadingScreen" class="loading-screen">
+            <div class="loading-content">
+                <div class="loading-candy">🍬</div>
+                <h2>糖果分类游戏</h2>
+                <p>加载中...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
